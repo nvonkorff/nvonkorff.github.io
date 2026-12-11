@@ -1,0 +1,26 @@
+---
+---
+
+@import "minima";
+
+.site-display-ad {
+  display: none;
+}
+
+@media (min-width: 1320px) {
+  .with-display-ad {
+    position: relative;
+  }
+
+  .site-display-ad {
+    display: block;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(100% + 1rem);
+    width: 200px;
+  }
+
+  .site-display-ad [data-ad-status="unfilled"] {
+    display: none !important;
+  }
+}

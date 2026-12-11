@@ -24,8 +24,10 @@ url: "" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: nvonkorff
 github_username:  nvonkorff
 
-google_analytics: UA-28284106-1
-google_adsense: pub-8082753235712388
+site_services_host: nvonkorff.github.io
+ga4_measurement_id: "G-JHKD21QBE4"
+adsense_client: "ca-pub-8082753235712388"
+adsense_slot: ""
 
 # Build settings
 markdown: kramdown

@@ -2,23 +2,26 @@
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
 
   {%- include head.html -%}
-  {% if jekyll.environment == 'production' and site.google_analytics %}
-  {% include google-analytics.html %}
-  {% endif %}
-  {% seo %}
+  {%- assign display_ad = false -%}
+  {%- if jekyll.environment == 'production' and page.collection == 'posts' and site.adsense_client != empty and site.adsense_slot != empty -%}
+    {%- assign display_ad = true -%}
+  {%- endif -%}
   <body>
 
     {%- include header.html -%}
 
     <main class="page-content" aria-label="Content">
-      <div class="wrapper">
+      <div class="wrapper{% if display_ad %} with-display-ad{% endif %}">
         {{ content }}
-        {% if jekyll.environment == 'production' and site.google_adsense %}
+        {% if display_ad %}
         {% include google-adsense.html %}
         {% endif %}
       </div>
     </main>
     {%- include footer.html -%}
+    {%- if jekyll.environment == 'production' -%}
+      <script src="{{ '/assets/js/site-services.js' | relative_url }}" data-host="{{ site.site_services_host | escape }}" data-analytics-id="{{ site.ga4_measurement_id | escape }}" data-ad-client="{{ site.adsense_client | escape }}" data-ad-slot="{{ site.adsense_slot | escape }}"></script>
+    {%- endif -%}
   </body>
 
 </html>
